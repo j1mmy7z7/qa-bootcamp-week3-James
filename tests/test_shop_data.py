@@ -50,6 +50,7 @@ def test_orderItem_has_atleast_one_quantity(db):
 def test_atleast_one_item_inOrder(db):
     cur = db.cursor()
     rows = cur.execute("""
+        -- Every order has at least one item
         SELECT
 	o.*,
 	oi.quantity
@@ -58,7 +59,8 @@ def test_atleast_one_item_inOrder(db):
         LEFT JOIN order_items oi
         ON o.id = oi.order_id
         WHERE
-	oi.quantity < 1;
+	oi.quantity IS NULL;
+
         """).fetchall()
 
     assert rows == [], 'every orders linked order item should be 1 and above'
