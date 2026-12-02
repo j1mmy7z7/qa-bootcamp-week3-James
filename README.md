@@ -7,9 +7,9 @@ This is your starting point for Week 3. Create your own copy with **Use this tem
 | Folder | What it's for |
 |---|---|
 | `data/` | `shop.db`, a SQLite database for an online hardware shop (customers, products, orders, order_items). |
-| `sql/` | Your SQL queries go here. |
+| `sql/` | `customer-exists.sql`, `negative-stock.sql`, `unique-email.sql`, `atleast-one-item-inorder.sql`, `quantity-above-one-orderItem.sql` |
 | `python_basics/` | Your Python practice scripts go here. |
-| `src/` | Code you will test: `chatbot/` (a returns-policy chatbot) and `agent/` (a customer-support agent). Treat both as black boxes: test them through their functions and don't read their code. |
+| `src/` | Code you will test: `chatbot/` (a returns-policy chatbot) and `agent/` (a customer-support agent). Treat both as black boxes: test them through their functions and don't read their code. Also we have `profile_validator` for python version of profile_validator |
 | `tests/` | Your pytest tests. `test_setup.py` checks your environment is ready. |
 
 ## You need
@@ -55,4 +55,16 @@ You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tes
 ```python
 from chatbot import ask, all_answers
 from agent import run_agent
+```
+
+## Run python-basics file
+
+- to run the exmaple files run (ensure you env in on) 
+```bash
+pyhon3 python_basics/{filename}.py
+```
+
+to test the profile_validator we run 
+```bash
+pyhon3 src/profile_validator.py
 ```
