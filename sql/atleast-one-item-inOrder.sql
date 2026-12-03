@@ -7,4 +7,4 @@ FROM
 LEFT JOIN order_items oi
 ON o.id = oi.order_id 
 WHERE
-	oi.quantity < 1;
+	oi.quantity IS NULL;
