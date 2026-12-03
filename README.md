@@ -68,3 +68,24 @@ to test the profile_validator we run
 ```bash
 pyhon3 src/profile_validator.py
 ```
+
+## tests
+to run test in the tests files you can run
+```bash
+pytest -v tests/{filenname}.py
+```
+
+or just run
+```bash
+pytest -v
+```
+
+
+## experiments
+We also run some experiment test which creates eval functions
+to run it we run
+```bash
+pytest -v experimetns/test_chatbot_rules.py
+```
+
+ 
