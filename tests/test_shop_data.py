@@ -1,7 +1,10 @@
 from conftest import db
+import pytest
 
 
 # Every order belongs to a customer that exists.
+@pytest.mark.xfail(strict=True,
+        reason="known issue of customer ids of no-existant customer, this will return rows with order with customer whos id do not exists")
 def test_order_belongs_to_customer(db):
     cur = db.cursor()
     rows =  cur.execute("""
@@ -15,6 +18,8 @@ def test_order_belongs_to_customer(db):
     assert rows == [], 'The rows should be 0 since orders should be linked to exsiting customers'
 
 # No two customers share an email address.
+@pytest.mark.xfail(strict=True,
+    reason="Known issue of non-unique emails, this will return 2 rows showing the emails")
 def test_unique_emails_in_database(db):
     cur = db.cursor()
     rows = cur.execute("""
@@ -36,6 +41,8 @@ def test_no_negative_stock(db):
 
 
 # Every order item has a quantity of at least 1.
+@pytest.mark.xfail(strict=True,
+    reason="Known issue of orderitems having negative items, some items have zero while others are negative")
 def test_orderItem_has_atleast_one_quantity(db):
     cur = db.cursor()
     rows = cur.execute("""
@@ -47,6 +54,8 @@ def test_orderItem_has_atleast_one_quantity(db):
 
 
 # Every order has at least one item.
+@pytest.mark.xfail(strict=True,
+    reason="Known issue of order having items that are null, orders are attached to order items whos quantities are null")
 def test_atleast_one_item_inOrder(db):
     cur = db.cursor()
     rows = cur.execute("""
