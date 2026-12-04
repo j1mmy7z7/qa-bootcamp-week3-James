@@ -23,7 +23,15 @@ def admin_token():
     token = r.json()['access_token']
     assert token, "Authentication token should not be empty"
 
-    return token
+    yield token
+
+    logout_r = requests.get(
+            f'{URL}/users/logout',
+            headers={"Authorization": f"Bearer {token}"},
+            timeout=10
+        )
+
+    assert logout_r.status_code == 200, "Admin logout should succeed"
 
 def test_category_creation(admin_token):
     unique_id = uuid.uuid4().hex[:8]
