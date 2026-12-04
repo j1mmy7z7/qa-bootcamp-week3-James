@@ -4,17 +4,34 @@ import uuid
 
 URL = "https://api.practicesoftwaretesting.com"
 
-def test_category_creation():
+# admin token for default admin accout
+@pytest.fixture(scope="session")
+def admin_token():
+    data = {
+        "email": "admin@practicesoftwaretesting.com",
+        "password": "welcome01"
+    }
 
+    r = requests.post(
+        f'{URL}/users/login',
+        json=data,
+        timeout=10
+    )
+
+    assert r.status_code == 200, "Admin login should succeed"
+
+    token = r.json()['access_token']
+    assert token, "Authentication token should not be empty"
+
+    return token
+
+def test_category_creation(admin_token):
     unique_id = uuid.uuid4().hex[:8]
-
     data = {
         "parent_id": "",
         "name": f"category-{unique_id}",
         "slug": f"category-{unique_id}",
         }
-
-
 
     headers = {
         "Content-Type": "application/json",
@@ -28,6 +45,18 @@ def test_category_creation():
     category_data = r.json()
     assert category_data['name'] == data['name'], "the names match"
     assert category_data['slug'] == data['slug'], "the slugs match"
+
+    headers = {
+            "Authorization": f"Bearer {admin_token}"
+        }
+
+    r = requests.delete(
+        f'{URL}/categories/{category_data['id']}',
+            headers=headers,
+            timeout=10
+        )
+
+    assert r.status_code == 204
 
 
 @pytest.fixture
@@ -69,7 +98,7 @@ def image_id():
     ("Test product one", 25, "1", "0"),
 ])
 
-def test_add_product(category_id, brand_id, name, price, image_id, location, rentals):
+def test_add_product(admin_token, category_id, brand_id, name, price, image_id, location, rentals):
     data = {
         "name": name,
         "description": f"Description for {name}",
@@ -106,3 +135,15 @@ def test_add_product(category_id, brand_id, name, price, image_id, location, ren
     assert fetched_product['name'] == product['name'], "the names should match"
     assert product["category"]["id"] == product['category']['id'], "the category id should match"
     assert product["brand"]["id"] == product['brand']["id"], "the brand ids should match"
+
+    headers = {
+            "Authorization": f"Bearer {admin_token}"
+        }
+
+    r = requests.delete(
+        f'{URL}/products/{product['id']}',
+            headers=headers,
+            timeout=10
+        )
+
+    assert r.status_code == 204
