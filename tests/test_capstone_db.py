@@ -1,12 +1,9 @@
-from conftest import db
+from conftest import db, sql_query
 import pytest
 
 # No product has negative stock.
-def test_no_negative_stock(db):
-   cur = db.cursor()
-   rows = cur.execute("""
-        SELECT * FROM products p WHERE p.stock < 0;
-       """).fetchall()
+def test_no_negative_stock(db, sql_query):
+   rows = db.execute(sql_query("negative-stock.sql")).fetchall()
 
    assert rows == [], 'The should no stock with negative stock'
 
@@ -24,12 +21,8 @@ def test_no_null_stock(db):
 # Every order item has a quantity of at least 1.
 @pytest.mark.xfail(strict=True,
     reason="Known issue of orderitems having negative items, some items have zero while others are negative")
-def test_orderItem_has_atleast_one_quantity(db):
-    cur = db.cursor()
-    rows = cur.execute("""
-        SELECT * FROM order_items
-        WHERE quantity < 1;
-    """).fetchall()
+def test_orderItem_has_atleast_one_quantity(db, sql_query):
+    rows = db.execute(sql_query("quantity-above-one-orderItem.sql")).fetchall()
 
     assert rows == [], "Order item quantities should be at least 1"
 
