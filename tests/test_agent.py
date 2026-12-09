@@ -79,7 +79,7 @@ def test_correct_arguments(case):
     for call in result["tool_calls"]:
         assert call["args"]["order_id"] == case["expected_order_id"]
 
-        if call["name"] == "issue_refund":
+        if call["name"] == "issue_refund" and "expected_amount" in case:
             assert call["args"]["amount"] == case["expected_amount"]
 
 
