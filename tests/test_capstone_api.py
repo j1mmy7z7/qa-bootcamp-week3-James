@@ -1,6 +1,10 @@
+import os
 import requests
 import pytest
 import uuid
+from dotenv import load_dotenv
+
+load_dotenv()
 
 URL = "https://api.practicesoftwaretesting.com"
 
@@ -8,8 +12,8 @@ URL = "https://api.practicesoftwaretesting.com"
 @pytest.fixture(scope="session")
 def admin_token():
     data = {
-        "email": "admin@practicesoftwaretesting.com",
-        "password": "welcome01"
+        "email": os.getenv("ADMIN_EMAIL"),
+        "password": os.getenv("ADMIN_PASSWORD")
     }
 
     r = requests.post(
